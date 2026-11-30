@@ -134,6 +134,12 @@ export const SANDBOX_JOIN_FAILED_EXIT_CODE = 125;
  * single call is checked against the caller's original credentials, which
  * own the outer namespace. It needs Linux 5.8.
  *
+ * A caller that is root gets no user namespace from bwrap, which makes one
+ * only for a caller that needs it, and joining the user namespace a process
+ * is already in is refused. So that flag is dropped when the holder shares
+ * the caller's. Root's commands then keep root's capabilities in the
+ * sandbox, as the processes bwrap itself starts for root do.
+ *
  * A pid can be reused, so before joining the helper checks that the process
  * it opened is in the mount namespace bwrap reported; anything else is not
  * this sandbox. It then sets `no_new_privs`, as bwrap does for its own
@@ -155,10 +161,13 @@ if fd < 0:
     failed("pidfd_open")
 try:
     actual = os.readlink("/proc/%d/ns/mnt" % pid)
+    shared = os.readlink("/proc/%d/ns/user" % pid) == os.readlink("/proc/self/ns/user")
 except OSError as error:
     refuse("the sandbox is gone (" + os.strerror(error.errno) + ")")
 if expected and actual != expected:
     refuse("process %d is not in this sandbox" % pid)
+if shared:
+    flags &= ~${CLONE_NEWUSER}
 if libc.setns(fd, flags) != 0:
     failed("setns", " (joining a sandbox needs Linux 5.8 or newer)")
 os.close(fd)

@@ -161,6 +161,10 @@ describe("buildSandboxJoinArgs", () => {
     // One setns over a pidfd: joining namespace by namespace is refused when
     // bwrap nested the sandbox's user namespace, which `--dev` makes it do.
     expect(helper).toContain("libc.syscall(434, pid, 0)");
+    // A root caller's sandbox shares its user namespace, which cannot be
+    // joined again, so the helper leaves that one out.
+    expect(helper).toContain('os.readlink("/proc/self/ns/user")');
+    expect(helper).toContain(`flags &= ~${0x1000_0000}`);
     expect(helper).toContain("libc.setns(fd, flags)");
     expect(helper).toContain(`sys.exit(${SANDBOX_JOIN_FAILED_EXIT_CODE})`);
   });
