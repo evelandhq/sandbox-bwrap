@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0](https://github.com/evelandhq/sandbox-bwrap/compare/v1.0.0...v2.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* the host now needs Python 3 with ctypes and Linux 5.8 or newer. /tmp and background processes persist across a session's commands until the sandbox's compute stops, and runTimeoutMs, maxOutputBytes, and maxConcurrentProcesses bound the commands a caller starts, not processes those commands leave running.
+
+### Features
+
+* enforce network allow-lists of domains and subnets ([#56](https://github.com/evelandhq/sandbox-bwrap/issues/56)) ([c29f8fd](https://github.com/evelandhq/sandbox-bwrap/commit/c29f8fd494b5b11a74daf7dbc77fe1b8e2c071f0))
+* set request headers at the network boundary ([#57](https://github.com/evelandhq/sandbox-bwrap/issues/57)) ([3db19b3](https://github.com/evelandhq/sandbox-bwrap/commit/3db19b3e96659ea43d9651c4c77d2dd62e54702b))
+* share one sandbox across a session's commands ([#55](https://github.com/evelandhq/sandbox-bwrap/issues/55)) ([f35be04](https://github.com/evelandhq/sandbox-bwrap/commit/f35be04174670a5e618f7dbdd65732903698c718))
+
 ## [1.0.0](https://github.com/evelandhq/sandbox-bwrap/compare/v0.7.0...v1.0.0) (2026-11-16)
 
 
