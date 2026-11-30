@@ -168,6 +168,10 @@ as an unprivileged user (root is exempt from
 deployment would fail), and do not skip the AppArmor profile (Ubuntu's
 bubblewrap package ships none).
 
+An agent that is itself root, as in a container, is a different path: bwrap
+gives root no user namespace and commands join the sandbox without one.
+`src/integration/root-caller-smoke.ts` covers it and CI runs it with `sudo`.
+
 ## Releases
 
 Conventional commits drive release-please, which keeps one open release PR.

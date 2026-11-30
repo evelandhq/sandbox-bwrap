@@ -386,6 +386,11 @@ telemetry, not part of the sandbox boundary.
   by anyone else, root included, gains nothing. Before joining, the helper checks that the
   process it is about to join is in the mount namespace bwrap reported for the holder, so a
   reused pid is refused instead of joined.
+- That holds for an unprivileged agent. bwrap makes a user namespace only for a caller that
+  needs one, so the sandbox of an agent running as root, as in a container, stays in root's
+  own user namespace: its commands are root in it and keep the capabilities the agent has.
+  There the sandbox still confines what a command sees, and the container is the boundary
+  around what it can do. Joining then needs `CAP_SYS_ADMIN` and `CAP_SYS_CHROOT`.
 - The cache roots — every session workspace and template of the app — are hidden from
   sandboxed commands behind a tmpfs, as are `hidePaths`. Which paths exist is decided when
   the holder starts: a path created on the host afterwards is hidden from the next holder
