@@ -212,4 +212,4 @@ jobs:
       # An agent in a container usually runs as root, and bwrap gives root no
       # user namespace, so commands join the sandbox differently there.
       - name: Run the root caller test
-        run: sudo env "PATH=$PATH" pnpm tsx src/integration/root-caller-smoke.ts
+        run: sudo env "PATH=$PATH" ./node_modules/.bin/tsx src/integration/root-caller-smoke.ts

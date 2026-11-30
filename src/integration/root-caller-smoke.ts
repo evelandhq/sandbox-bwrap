@@ -3,7 +3,8 @@
 // needs one, so root's sandbox stays in root's own user namespace, and a
 // command has to join the sandbox without joining a user namespace.
 //
-// Run as root:  sudo env "PATH=$PATH" pnpm tsx src/integration/root-caller-smoke.ts
+// Run as root, calling tsx directly so that pnpm does not act on the install as root:
+//   sudo env "PATH=$PATH" ./node_modules/.bin/tsx src/integration/root-caller-smoke.ts
 
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
