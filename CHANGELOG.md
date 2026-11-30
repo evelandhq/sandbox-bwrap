@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/evelandhq/sandbox-bwrap/compare/v2.0.0...v2.0.1) (2026-11-30)
+
+
+### Fixes
+
+* join a sandbox started by root ([#59](https://github.com/evelandhq/sandbox-bwrap/issues/59)) ([04e5ea6](https://github.com/evelandhq/sandbox-bwrap/commit/04e5ea6e6ee005263897fd67c3704b05ef03a494))
+
 ## [2.0.0](https://github.com/evelandhq/sandbox-bwrap/compare/v1.0.0...v2.0.0) (2026-11-30)
 
 
