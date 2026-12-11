@@ -128,9 +128,17 @@ describe("eve sandbox provider contract", () => {
   test("the template connection answers the $HOME probe eve runs", async () => {
     const eveEntry = createRequire(import.meta.url).resolve("eve/sandbox");
     const eveDist = eveEntry.slice(0, eveEntry.indexOf("/dist/") + "/dist/".length);
-    const skillPaths = await readFile(path.join(eveDist, "src/shared/skill-paths.js"), "utf8");
+    // eve 1.11 moved the module from `shared/` to `sandbox/`; the suite runs
+    // against both the pinned devDependency and the newest eve.
+    const found = await Promise.all(
+      ["src/sandbox/skill-paths.js", "src/shared/skill-paths.js"].map((candidate) =>
+        readFile(path.join(eveDist, candidate), "utf8").catch(() => null),
+      ),
+    );
+    const skillPaths = found.filter((source) => source !== null);
+    expect(skillPaths, "eve's skill paths module, in exactly one known place").toHaveLength(1);
 
-    expect(skillPaths).toContain(`command:\`${EVE_SANDBOX_HOME_PROBE.replace("\\", "\\\\")}\``);
+    expect(skillPaths[0]).toContain(`command:\`${EVE_SANDBOX_HOME_PROBE.replace("\\", "\\\\")}\``);
   });
 
   /**
