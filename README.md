@@ -496,7 +496,7 @@ telemetry, not part of the sandbox boundary.
 - Inside a container, run with an init process (`docker run --init`) so orphaned bwrap
   descendants are reaped instead of accumulating as zombies, and grant what nested bwrap
   needs to create namespaces (for example `--cap-add SYS_ADMIN --cap-add NET_ADMIN
---security-opt seccomp=unconfined`). The container's filesystem is then the "host"
+  --security-opt seccomp=unconfined`). The container's filesystem is then the "host"
   filesystem sandboxed commands see read-only.
 
 ## Testing
