@@ -5,7 +5,8 @@ import { BlockList, isIP } from "node:net";
  * object form denies by default and allows the listed domains and address
  * ranges. A domain may carry rules that set headers on its requests, which
  * is how a credential reaches a service without entering the sandbox.
- * Forwarding rules (`forwardURL`) are refused.
+ * Rules that forward requests (`forwardURL`) or answer them (`response`) are
+ * refused.
  */
 export type BwrapNetworkPolicy = "allow-all" | "deny-all" | BwrapNetworkAllowList;
 
@@ -29,8 +30,8 @@ export interface BwrapNetworkAllowList {
  * What happens to the requests a domain receives. The first rule whose
  * `match` a request satisfies handles it, and a rule without `match` handles
  * every request; a request no rule matches goes out as the program sent it.
- * The shape is eve's `SandboxNetworkRule`, so `forwardURL` is part of the
- * type, but a policy that uses it is refused.
+ * The shape is eve's `SandboxNetworkRule`, so `forwardURL` and `response` (eve
+ * 1.28) are part of the type, but a policy that uses either is refused.
  */
 export type BwrapNetworkRule = {
   readonly match?: BwrapNetworkMatch;
@@ -40,7 +41,16 @@ export type BwrapNetworkRule = {
       readonly transform: readonly { readonly headers?: Readonly<Record<string, string>> }[];
     }
   | { readonly forwardURL: string }
+  | { readonly response: BwrapNetworkResponse }
 );
+
+/** eve's `SandboxNetworkResponse`: an answer given without contacting the destination. */
+export interface BwrapNetworkResponse {
+  readonly statusCode: number;
+  readonly headers?: Readonly<Record<string, string>>;
+  readonly body?: string;
+  readonly contentType?: string;
+}
 
 /** Which requests a rule handles. Every part given must match. */
 export interface BwrapNetworkMatch {
