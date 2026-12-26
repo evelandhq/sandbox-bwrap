@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.2](https://github.com/evelandhq/sandbox-bwrap/compare/v2.0.1...v2.0.2) (2026-12-26)
+
+
+### Fixes
+
+* accept the network policy type of eve 1.28 ([#63](https://github.com/evelandhq/sandbox-bwrap/issues/63)) ([5ff49b8](https://github.com/evelandhq/sandbox-bwrap/commit/5ff49b8d26aa8c81b12e2ec3b72253ba230802e2))
+
 ## [2.0.1](https://github.com/evelandhq/sandbox-bwrap/compare/v2.0.0...v2.0.1) (2026-11-30)
 
 
