@@ -28,6 +28,7 @@ export type {
   BwrapNetworkEntryMatcher,
   BwrapNetworkMatch,
   BwrapNetworkMatcher,
+  BwrapNetworkResponse,
   BwrapNetworkRule,
   RecordedNetworkPolicy,
 } from "./network-policy.js";

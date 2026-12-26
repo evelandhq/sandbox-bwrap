@@ -270,7 +270,9 @@ await sandbox.setNetworkPolicy({
 - **`transform`.** Each step's `headers` are set on the request, replacing any header of
   the same name. Headers that frame a request (`content-length`, `transfer-encoding`,
   `connection`, and the like) cannot be set.
-- **`forwardURL`** is not supported, and a policy that uses it is rejected.
+- **`forwardURL`**, which sends a request to a proxy, and **`response`** (eve 1.28), which
+  answers one without contacting the destination, are not supported, and a policy that uses
+  either is rejected.
 
 To apply a rule the gateway has to read the request, so it answers the program's TLS
 handshake itself, with a certificate issued for the name the program asked for by a
